@@ -4,7 +4,6 @@ import com.project.SpringEcom.model.Product;
 import com.project.SpringEcom.repo.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -26,12 +25,13 @@ public class ProductService {
 
     public Product addOrUpdateProduct(Product product, MultipartFile image) throws IOException {
 
-        product.setImageName(image.getOriginalFilename());
-        product.setImageType(image.getContentType());
-        product.setProductImage(image.getBytes());
+        if(image!=null && !image.isEmpty()) {
+            product.setImageName(image.getOriginalFilename());
+            product.setImageType(image.getContentType());
+            product.setImageData(image.getBytes());
+        }
 
         return productRepo.save(product);
-
     }
 
 
@@ -39,7 +39,7 @@ public class ProductService {
         productRepo.deleteById(id);
     }
 
-    @Transactional
+
     public List<Product> searchProducts(String keyword) {
         return productRepo.searchProducts(keyword);
     }

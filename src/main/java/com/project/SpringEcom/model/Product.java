@@ -1,6 +1,5 @@
 package com.project.SpringEcom.model;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,6 +13,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Product {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
@@ -28,10 +28,9 @@ public class Product {
     private String imageName;
     private String imageType;
     @Lob
-    private byte[] productImage;
+    private byte[] imageData;
 
-    public Product(int id){
+    public Product(int id) {
         this.id = id;
     }
-
 }
